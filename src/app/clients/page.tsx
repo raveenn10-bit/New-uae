@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { companyConfig } from '@/config/company';
 import { PageBanner } from '@/components/sections/PageBanner';
 import { ClientLogoGrid } from '@/components/sections/ClientsCarousel';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CTABand } from '@/components/sections/CTABand';
 
 export const metadata: Metadata = {
@@ -32,18 +31,6 @@ export default function ClientsPage() {
         <ClientLogoGrid variant="rows" />
       </section>
 
-      <section className="bg-petro-light-grey py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 2xl:px-16">
-          <SectionHeading
-            eyebrow="All Clients"
-            title={`${count} Companies, One Standard of Delivery`}
-            description={companyConfig.clientsSection.subtitle}
-          />
-          <div className="mt-10">
-            <ClientLogoGrid variant="wall" />
-          </div>
-        </div>
-      </section>
 
       <CTABand />
     </>
