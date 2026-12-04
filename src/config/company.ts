@@ -7,6 +7,7 @@ export interface SocialLink {
 export interface ClientPartner {
   id: string;
   name: string;
+  sector: string;
   logoPath: string;
   approved: boolean;
 }
@@ -52,9 +53,9 @@ export const companyConfig = {
     },
     whatsapp: {
       // Only activates Floating WhatsApp button and WhatsApp form dispatch when verified === true
-      verified: false,
-      numberE164: '', // e.g. '971500000000' (digits only, no +)
-      display: '',
+      verified: true,
+      numberE164: '971553842555',
+      display: '+971 55 384 2555',
       defaultMessage:
         'Hello PETROCON Technical Works LLC, we would like to enquire about your Oil & Gas technical and manpower solutions.',
     },
@@ -77,12 +78,46 @@ export const companyConfig = {
   // Social Media Links (Only verified links are rendered)
   socialLinks: [] as SocialLink[],
 
-  // Clients & Partners (Hidden until authentic company-approved client logos are provided)
+  // Clients & Partners (client-approved list, Dec 2026)
   clientsSection: {
-    enabled: false,
+    enabled: true,
     title: 'Our Clients & Partners',
     subtitle: 'Trusted by industrial operators and engineering contractors.',
-    clients: [] as ClientPartner[],
+    clients: [
+      { id: 'adnoc', name: 'ADNOC', sector: 'Oil & Gas', logoPath: '/images/clients/adnoc.webp', approved: true },
+      { id: 'altrad', name: 'ALTRAD', sector: 'Industrial Services', logoPath: '/images/clients/altrad.webp', approved: true },
+      { id: 'etisalat', name: 'Etisalat by e&', sector: 'Telecommunications', logoPath: '/images/clients/etisalat.webp', approved: true },
+      { id: 'ali-and-sons', name: 'Ali & Sons', sector: 'Oil & Gas / Diversified', logoPath: '/images/clients/ali_and_sons.webp', approved: true },
+      { id: 'asgc', name: 'ASGC', sector: 'Construction', logoPath: '/images/clients/asgc.webp', approved: true },
+      { id: 'al-jaber', name: 'Al Jaber Group', sector: 'Engineering & Construction', logoPath: '/images/clients/al_jaber.webp', approved: true },
+      { id: 'probus', name: 'Probus', sector: 'Engineering & Construction', logoPath: '/images/clients/probus.webp', approved: true },
+      { id: 'ogasco', name: 'Ogasco', sector: 'Oil & Gas', logoPath: '/images/clients/ogasco.webp', approved: true },
+      { id: 'china-comservice', name: 'China Comservice', sector: 'Infrastructure & Telecom', logoPath: '/images/clients/china_comservice.webp', approved: true },
+      { id: 'eppi', name: 'EPPI', sector: 'Industrial Manufacturing', logoPath: '/images/clients/eppi.webp', approved: true },
+      { id: 'emirates-steel', name: 'Emirates Steel', sector: 'Steel & Heavy Industry', logoPath: '/images/clients/emirates_steel.webp', approved: true },
+      { id: 'micoda', name: 'MICODA', sector: 'Process Systems', logoPath: '/images/clients/micoda.webp', approved: true },
+      { id: 'robt-stone', name: 'ROBT STONE', sector: 'EPC & Energy', logoPath: '/images/clients/robt_stone.webp', approved: true },
+      { id: 'denholm-yam', name: 'Denholm Yam', sector: 'Contracting & Industrial', logoPath: '/images/clients/denholm_yam.webp', approved: true },
+      { id: 'lamprell', name: 'Lamprell', sector: 'Offshore & Marine', logoPath: '/images/clients/lamprell.webp', approved: true },
+      { id: 'descon', name: 'Descon', sector: 'Engineering & Construction', logoPath: '/images/clients/descon.webp', approved: true },
+      { id: 'npcc', name: 'NPCC', sector: 'Offshore Oil & Gas', logoPath: '/images/clients/npcc.webp', approved: true },
+      { id: 'gisco', name: 'GISCO', sector: 'Industrial Services', logoPath: '/images/clients/gisco.webp', approved: true },
+      { id: 'al-shoumoukh', name: 'Al Shoumoukh', sector: 'Energy & Trading', logoPath: '/images/clients/al_shoumoukh.webp', approved: true },
+      { id: 'nsh', name: 'NSH', sector: 'Industrial Contracting', logoPath: '/images/clients/nsh.webp', approved: true },
+      { id: 'tekzone', name: 'Tekzone', sector: 'Industrial Construction', logoPath: '/images/clients/tekzone.webp', approved: true },
+      { id: 'archirodon', name: 'Archirodon', sector: 'Marine & Infrastructure', logoPath: '/images/clients/archirodon.webp', approved: true },
+      { id: 'tecnicas-reunidas', name: 'Técnicas Reunidas', sector: 'EPC & Energy', logoPath: '/images/clients/tecnicas_reunidas.webp', approved: true },
+      { id: 'al-nasr', name: 'Al Nasr', sector: 'Contracting', logoPath: '/images/clients/alnasr.webp', approved: true },
+      { id: 'galva-coat', name: 'Galva Coat Industries', sector: 'Industrial Manufacturing', logoPath: '/images/clients/galva_coat.webp', approved: true },
+      { id: 'cpp', name: 'China Petroleum Pipeline Engineering Company', sector: 'Pipeline & Energy', logoPath: '/images/clients/cpp.webp', approved: true },
+      { id: 'tecnimont', name: 'Tecnimont', sector: 'EPC & Petrochemicals', logoPath: '/images/clients/tecnimont.webp', approved: true },
+      { id: 'sinopec', name: 'Sinopec', sector: 'Oil & Gas / Petrochemicals', logoPath: '/images/clients/sinopec.webp', approved: true },
+      { id: 'cpecc', name: 'CPECC', sector: 'Oil & Gas EPC', logoPath: '/images/clients/cpecc.webp', approved: true },
+      { id: 'nbtc', name: 'NBTC', sector: 'Industrial & Engineering Services', logoPath: '/images/clients/nbtc.webp', approved: true },
+      { id: 'oilserv', name: 'Oilserv', sector: 'Oil & Gas Services', logoPath: '/images/clients/oilserv.webp', approved: true },
+      { id: 'albaddad', name: 'Al Baddad', sector: 'Engineering & Contracting', logoPath: '/images/clients/albaddad.webp', approved: true },
+      { id: 'butec', name: 'Butec', sector: 'EPC & Construction', logoPath: '/images/clients/butec.webp', approved: true },
+    ] as ClientPartner[],
   },
 
   // Corporate Profile Content (Editable — free of unverified claims, dates, or headcounts)

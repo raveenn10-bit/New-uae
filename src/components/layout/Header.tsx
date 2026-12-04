@@ -22,6 +22,7 @@ export function Header() {
     { label: t.nav.about, href: '/about' },
     { label: t.nav.services, href: '/services' },
     { label: t.nav.industries, href: '/industries' },
+    { label: t.nav.clients, href: '/clients' },
     { label: t.nav.careers, href: '/careers' },
     { label: t.nav.contact, href: '/contact' },
   ];
