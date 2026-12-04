@@ -241,3 +241,26 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .footer-mark { animation: none; }
 }
+
+/* Client logo marquee (seamless: track holds the list twice) */
+@keyframes client-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.client-marquee-track {
+  animation: client-marquee 60s linear infinite;
+  will-change: transform;
+}
+.client-marquee-reverse { animation-direction: reverse; }
+[dir='rtl'] .client-marquee-track { animation-direction: reverse; }
+[dir='rtl'] .client-marquee-reverse { animation-direction: normal; }
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+  }
+  .client-marquee-dup { display: none; }
+}
