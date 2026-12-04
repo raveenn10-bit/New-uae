@@ -60,9 +60,9 @@ export const companyConfig = {
         'Hello PETROCON Technical Works LLC, we would like to enquire about your Oil & Gas technical and manpower solutions.',
     },
     email: {
-      verified: false,
-      general: '',
-      recruitment: '',
+      verified: true,
+      general: 'info@petroconuae.com',
+      recruitment: 'info@petroconuae.com',
     },
     businessHours: {
       verified: false,
