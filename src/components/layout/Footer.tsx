@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, MapPin, Phone, Clock, ExternalLink } from 'lucide-react';
+import { Mail, MapPin, Phone, Clock, ExternalLink, MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl } from '@/lib/utils';
 import { companyConfig } from '@/config/company';
 import { confirmedServices } from '@/config/services';
 import { Reveal } from '@/components/ui/motion/Reveal';
@@ -11,10 +12,13 @@ export function Footer() {
   const { contact, socialLinks, developerCredit } = companyConfig;
   const verifiedSocials = socialLinks.filter((s) => s.verified && s.url);
 
+  const whatsappHref = buildWhatsAppUrl(contact.whatsapp.defaultMessage);
+
   const hasAnyVerifiedContact =
     contact.address.verified ||
     contact.telephone.verified ||
     contact.email.verified ||
+    contact.whatsapp.verified ||
     contact.businessHours.verified;
 
   return (
@@ -114,13 +118,13 @@ export function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-slate-400">
                 {contact.address.verified && contact.address.fullText && (
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-petro-blue" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-petro-silver" aria-hidden="true" />
                     <span>{contact.address.fullText}</span>
                   </li>
                 )}
                 {contact.telephone.verified && contact.telephone.display && (
                   <li className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 shrink-0 text-petro-blue" aria-hidden="true" />
+                    <Phone className="h-4 w-4 shrink-0 text-petro-silver" aria-hidden="true" />
                     <a
                       href={contact.telephone.href}
                       className="transition-colors hover:text-white"
@@ -129,9 +133,22 @@ export function Footer() {
                     </a>
                   </li>
                 )}
+                {contact.whatsapp.verified && contact.whatsapp.display && whatsappHref && (
+                  <li className="flex items-center gap-2.5">
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-white"
+                    >
+                      {contact.whatsapp.display}
+                    </a>
+                  </li>
+                )}
                 {contact.email.verified && contact.email.general && (
                   <li className="flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 shrink-0 text-petro-blue" aria-hidden="true" />
+                    <Mail className="h-4 w-4 shrink-0 text-petro-silver" aria-hidden="true" />
                     <a
                       href={`mailto:${contact.email.general}`}
                       className="transition-colors hover:text-white"
@@ -142,10 +159,18 @@ export function Footer() {
                 )}
                 {contact.businessHours.verified && contact.businessHours.schedule && (
                   <li className="flex items-start gap-2.5">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-petro-blue" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-petro-silver" aria-hidden="true" />
                     <span>{contact.businessHours.schedule}</span>
                   </li>
                 )}
+                <li className="pt-2">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-xl border border-petro-silver/30 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#B8D0DE] transition-colors hover:bg-petro-steel-blue hover:text-petro-navy"
+                  >
+                    Open Enquiry Form
+                  </Link>
+                </li>
               </ul>
             ) : (
               <div className="mt-4 space-y-3 text-sm text-slate-400">
