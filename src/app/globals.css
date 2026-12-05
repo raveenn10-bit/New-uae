@@ -264,3 +264,18 @@ html.lenis body {
   }
   .client-marquee-dup { display: none; }
 }
+
+/* Rotating gears (CTA band) */
+@keyframes gear-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+.gear-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gear-spin 28s linear infinite;
+}
+.gear-reverse { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .gear-spin { animation: none; }
+}
