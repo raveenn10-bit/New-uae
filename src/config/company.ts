@@ -39,12 +39,13 @@ export const companyConfig = {
   // Unverified fields remain hidden on the live frontend.
   contact: {
     address: {
-      verified: false,
-      line1: '',
-      line2: '',
-      city: '',
-      country: '',
-      fullText: '',
+      verified: true,
+      line1: 'Office No. 05, M-Floor, Building C-06, Shabiya-12',
+      line2: 'Mussafah Commercial, P.O. Box: 133046',
+      city: 'Abu Dhabi',
+      country: 'AE',
+      fullText:
+        'Office No. 05, M-Floor, Building C-06, Shabiya-12, Mussafah Commercial, P.O. Box: 133046, Abu Dhabi, U.A.E',
     },
     telephone: {
       verified: false,
