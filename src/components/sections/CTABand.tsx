@@ -3,6 +3,7 @@ import { ArrowRight, PhoneCall } from 'lucide-react';
 import { KineticText } from '@/components/ui/KineticText';
 import { Magnetic } from '@/components/ui/motion/Magnetic';
 import { Reveal } from '@/components/ui/motion/Reveal';
+import { Gears } from '@/components/ui/Gears';
 import { ParallaxImage } from '@/components/ui/motion/ParallaxImage';
 
 /** Rounded closing call-to-action card with animated rings and kinetic headline. */
@@ -15,10 +16,7 @@ export function CTABand() {
             <ParallaxImage src="/images/offshore-platform.webp" alt="" reveal={false} strength={14} />
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-petro-navy via-petro-navy/85 to-petro-steel-blue/40" />
-          <div
-            aria-hidden="true"
-            className="animate-spin-slow absolute -right-32 -top-32 h-[440px] w-[440px] rounded-full border-[18px] border-dashed border-white/10"
-          />
+          <Gears className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] sm:-right-16 sm:-top-24 sm:h-[460px] sm:w-[460px]" />
           <div
             aria-hidden="true"
             className="absolute -bottom-24 right-40 h-64 w-64 rounded-full bg-petro-steel-blue/40 blur-[90px]"
