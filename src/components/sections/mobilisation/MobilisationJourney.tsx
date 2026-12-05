@@ -18,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const MobilisationScene = dynamic(() => import('./MobilisationScene'), { ssr: false });
 
-const EYEBROW = 'Chapter 05 · Workforce Mobilisation';
+const EYEBROW = 'Chapter 05 · Workforce Mobilization';
 
 type Mode = 'timeline' | 'cinematic';
 
@@ -46,7 +46,7 @@ class SceneBoundary extends Component<{ onError: () => void; children: ReactNode
 }
 
 /**
- * Chapter 05 — Workforce Mobilisation.
+ * Chapter 05 — Workforce Mobilization.
  * Desktop + WebGL: sticky, scroll-driven 3D journey (React Three Fiber).
  * Mobile, reduced motion or no WebGL: lightweight vertical 3D-render timeline.
  */
@@ -215,7 +215,7 @@ function CinematicJourney({ onFail }: { onFail: () => void }) {
             </p>
 
             {/* Pipeline progress indicator */}
-            <div className="relative mt-9" aria-label="Mobilisation progress">
+            <div className="relative mt-9" aria-label="Mobilization progress">
               <div className="absolute left-4 right-4 top-4 h-1 rounded-full bg-slate-200">
                 <div
                   ref={fillRef}
@@ -260,7 +260,7 @@ function CinematicJourney({ onFail }: { onFail: () => void }) {
                   {complete ? (
                     <>
                       <p className="text-xs font-bold uppercase tracking-widecaps text-petro-blue">
-                        Fully Mobilised
+                        Fully Mobilized
                       </p>
                       <h3 className="mt-2 font-heading text-2xl font-bold text-petro-navy">
                         Your workforce, on site and operational.

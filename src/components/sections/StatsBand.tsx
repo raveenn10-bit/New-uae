@@ -13,7 +13,7 @@ export function StatsBand() {
     { icon: Layers, value: confirmedServices.length, label: 'Service Divisions' },
     { icon: Briefcase, value: confirmedManpowerCategories.length, label: 'Trade Categories' },
     { icon: Factory, value: confirmedIndustries.length, label: 'Industry Sectors' },
-    { icon: Route, value: howItWorksSteps.length, label: 'Step Mobilisation' },
+    { icon: Route, value: howItWorksSteps.length, label: 'Step Mobilization' },
   ];
 
   return (
