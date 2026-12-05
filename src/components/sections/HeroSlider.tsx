@@ -39,7 +39,7 @@ const slides = [
     eyebrow: 'ONSHORE · OFFSHORE · PETROCHEMICAL',
     line1: 'From Plant Floor',
     line2: 'To Offshore Deck.',
-    copy: 'Vetted engineers, welders, riggers and technicians mobilised to the sites where uptime matters most.',
+    copy: 'Vetted engineers, welders, riggers and technicians mobilized to the sites where uptime matters most.',
   },
   {
     id: 'safety',

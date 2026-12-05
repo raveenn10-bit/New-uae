@@ -30,7 +30,7 @@ export function CTABand() {
               <KineticText
                 as="h2"
                 mode="words"
-                text="Let’s Mobilise Your Next Crew."
+                text="Let’s Mobilize Your Next Crew."
                 className="mt-3 font-heading text-4xl font-bold tracking-industrial sm:text-5xl lg:text-6xl"
               />
               <p className="mt-4 max-w-xl text-base text-slate-300">

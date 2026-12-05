@@ -28,9 +28,9 @@ export const translations = {
       manpowerDesc:
         'Configurable industrial manpower categories tailored for refineries, offshore platforms, petrochemical plants, and heavy engineering projects.',
       howItWorksEyebrow: 'How It Works',
-      howItWorksTitle: 'A Structured Four-Step Mobilisation Process',
+      howItWorksTitle: 'A Structured Four-Step Mobilization Process',
       howItWorksDesc:
-        'Transparent workforce coordination from initial scope submission to on-site mobilisation.',
+        'Transparent workforce coordination from initial scope submission to on-site mobilization.',
       quoteEyebrow: 'Request Manpower',
       quoteTitle: 'Get a Free B2B Manpower Quotation',
       quoteDesc:

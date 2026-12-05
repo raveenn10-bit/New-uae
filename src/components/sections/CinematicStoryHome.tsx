@@ -41,7 +41,7 @@ const CHAPTER_LABELS = [
   '02 Workforce',
   '03 Technical',
   '04 Industries',
-  '05 Mobilisation',
+  '05 Mobilization',
   '06 Safety',
   '07 Partner',
 ];

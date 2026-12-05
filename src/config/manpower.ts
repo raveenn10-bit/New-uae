@@ -221,7 +221,7 @@ export const howItWorksSteps = [
   },
   {
     step: '04',
-    title: 'Workforce Mobilisation',
+    title: 'Workforce Mobilization',
     titleAr: 'تعبئة وتوجيه القوى العاملة',
     description:
       'Coordinated site deployment with PPE readiness, safety orientation alignment, and ongoing workforce oversight.',
