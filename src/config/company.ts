@@ -17,7 +17,7 @@ export const companyConfig = {
   shortName: 'PETROCON',
   tagline: 'Engineering Excellence. Powering Industry.',
   industry: 'Oil & Gas, Technical Works and Industrial Manpower Solutions',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://petrocon-technical.vercel.app',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.petrocon.ae',
 
   // Brand Logo Assets (Original uploaded logo preserved in /public/brand/)
   brand: {

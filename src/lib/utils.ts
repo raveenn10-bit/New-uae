@@ -22,40 +22,76 @@ export function buildMailtoUrl(subject: string, body: string, toEmail?: string):
 }
 
 export function getOrganizationJsonLd() {
-  const sameAs = companyConfig.socialLinks
-    .filter((s) => s.verified && s.url)
-    .map((s) => s.url);
+  const c = companyConfig;
+  const url = c.siteUrl;
+  const sameAs = c.socialLinks.filter((s) => s.verified && s.url).map((s) => s.url);
+  const phone = c.contact.whatsapp.verified ? `+${c.contact.whatsapp.numberE164}` : undefined;
+  const email = c.contact.email.verified ? c.contact.email.general : undefined;
+  const address = c.contact.address.verified
+    ? {
+        '@type': 'PostalAddress',
+        streetAddress: c.contact.address.line1,
+        addressLocality: 'Mussafah, Abu Dhabi',
+        addressRegion: 'Abu Dhabi',
+        postOfficeBoxNumber: '133046',
+        addressCountry: c.contact.address.country,
+      }
+    : undefined;
 
-  const schema: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: companyConfig.legalName,
-    url: companyConfig.siteUrl,
-    logo: `${companyConfig.siteUrl}${companyConfig.brand.logoLightBg}`,
+  const org: Record<string, unknown> = {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': `${url}/#organization`,
+    name: c.legalName,
+    alternateName: ['PETROCON', 'Petrocon Technical Works', 'Petrocon UAE'],
+    url,
+    logo: `${url}${c.brand.logoLightBg}`,
+    image: `${url}${c.brand.ogImage}`,
     description:
-      'PETROCON Technical Works LLC provides technical works and industrial manpower solutions for the Oil & Gas, petrochemical, power, and heavy industrial sectors.',
+      'PETROCON Technical Works LLC is an Abu Dhabi, UAE based provider of oil & gas manpower supply, skilled technical workforce, mechanical, electrical & instrumentation, pipeline & fabrication, industrial maintenance and shutdown & turnaround support.',
+    areaServed: [
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'City', name: 'Abu Dhabi' },
+    ],
+    knowsAbout: [
+      'Oil and gas manpower supply',
+      'Skilled technical workforce',
+      'Mechanical works',
+      'Electrical and instrumentation',
+      'Pipeline welding and fabrication',
+      'Industrial maintenance',
+      'Shutdown and turnaround support',
+      'HSE safety officers',
+    ],
+    ...(address && { address }),
+    ...(phone && { telephone: phone }),
+    ...(email && { email }),
+    ...(sameAs.length > 0 && { sameAs }),
+    ...((phone || email) && {
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          areaServed: 'AE',
+          availableLanguage: ['English', 'Arabic'],
+          ...(phone && { telephone: phone }),
+          ...(email && { email }),
+        },
+      ],
+    }),
   };
 
-  if (sameAs.length > 0) {
-    schema.sameAs = sameAs;
-  }
-
-  if (companyConfig.contact.telephone.verified && companyConfig.contact.telephone.display) {
-    schema.telephone = companyConfig.contact.telephone.display;
-  }
-
-  if (companyConfig.contact.email.verified && companyConfig.contact.email.general) {
-    schema.email = companyConfig.contact.email.general;
-  }
-
-  if (companyConfig.contact.address.verified && companyConfig.contact.address.fullText) {
-    schema.address = {
-      '@type': 'PostalAddress',
-      streetAddress: companyConfig.contact.address.line1,
-      addressLocality: companyConfig.contact.address.city,
-      addressCountry: companyConfig.contact.address.country,
-    };
-  }
-
-  return schema;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      org,
+      {
+        '@type': 'WebSite',
+        '@id': `${url}/#website`,
+        url,
+        name: c.legalName,
+        inLanguage: ['en', 'ar'],
+        publisher: { '@id': `${url}/#organization` },
+      },
+    ],
+  };
 }
