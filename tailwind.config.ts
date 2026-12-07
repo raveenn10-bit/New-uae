@@ -32,7 +32,7 @@ const config: Config = {
       },
       // Wide container so content reaches the screen edges on large monitors.
       maxWidth: {
-        '7xl': '112rem',
+        '7xl': '124rem',
       },
       letterSpacing: {
         industrial: '-0.025em',
