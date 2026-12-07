@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Compass, ShieldCheck, Target, Eye } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, ShieldCheck, Target, Eye, HardHat, Users, TrendingUp, Handshake, Lightbulb, Award, Quote } from 'lucide-react';
+import { Stagger, StaggerItem } from '@/components/ui/motion/Reveal';
+import { ParallaxImage } from '@/components/ui/motion/ParallaxImage';
 import { companyConfig } from '@/config/company';
 import { PageBanner } from '@/components/sections/PageBanner';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -39,7 +41,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <SectionHeading
-                eyebrow="Who We Are"
+                eyebrow={`Who We Are · Since ${about.foundedYear}`}
                 title={about.introHeadline}
               />
               <div className="mt-6 space-y-4 text-base leading-relaxed text-petro-steel sm:text-lg">
@@ -106,18 +108,20 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 2xl:px-16">
           <SectionHeading
             eyebrow="Core Values"
-            title="Principles That Guide Every Deployment"
-            description="Our operating standards are anchored in safety discipline, technical integrity, and accountable client partnership."
+            title="Safety, People, Performance, Integrity, Innovation"
+            description="Five values at the centre of how PETROCON selects, prepares and supports every person on your site."
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {about.coreValues.map((value, idx) => (
-              <div
+          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {about.coreValues.map((value, idx) => {
+              const VIcon = [HardHat, Users, TrendingUp, Handshake, Lightbulb][idx] ?? ShieldCheck;
+              return (
+              <StaggerItem
                 key={value.title}
-                className="rounded-xl border border-slate-200 bg-petro-light-grey/50 p-6 transition-colors hover:border-petro-blue/40 hover:bg-white"
+                className="group rounded-3xl border border-slate-200 bg-petro-light-grey/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-petro-steel-blue/50 hover:bg-white hover:shadow-industrial"
               >
-                <span className="font-heading text-xs font-bold tracking-widest text-petro-blue">
-                  0{idx + 1}
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-petro-navy text-white transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                  <VIcon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-3 font-heading text-lg font-bold text-petro-navy">
                   {value.title}
@@ -125,8 +129,81 @@ export default function AboutPage() {
                 <p className="mt-2.5 text-sm leading-relaxed text-petro-steel">
                   {value.description}
                 </p>
-              </div>
+              </StaggerItem>
+              );
+            })}
+          </Stagger>
+
+          {/* Guiding principles + quote */}
+          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+            <Stagger as="ul" className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+              {about.principles.map((pr) => (
+                <StaggerItem as="li" key={pr} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-petro-steel-blue" aria-hidden="true" />
+                  <span className="text-sm font-semibold text-petro-navy">{pr}</span>
+                </StaggerItem>
+              ))}
+            </Stagger>
+            <figure className="relative overflow-hidden rounded-3xl bg-petro-navy p-8 text-white lg:col-span-4">
+              <Quote className="h-8 w-8 text-petro-steel-blue" aria-hidden="true" />
+              <blockquote className="mt-4 font-heading text-2xl font-bold leading-snug">
+                &ldquo;{about.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 text-xs font-semibold uppercase tracking-widecaps text-[#B8D0DE]">
+                PETROCON Technical Works LLC
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications */}
+      <section className="border-y border-slate-200 bg-petro-light-grey py-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 2xl:px-16">
+          <p className="text-center text-xs font-semibold uppercase tracking-widecaps text-petro-steel">
+            Certified &amp; Compliant
+          </p>
+          <Stagger as="ul" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {companyConfig.certifications.map((c) => (
+              <StaggerItem
+                as="li"
+                key={c.id}
+                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-petro-navy text-petro-navy">
+                  <Award className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-heading text-sm font-bold text-petro-navy sm:text-base">{c.name}</span>
+                  <span className="block text-[11px] text-petro-steel">{c.label}</span>
+                </span>
+              </StaggerItem>
             ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* Quality Management */}
+      <section className="bg-white py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12 2xl:px-16">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              eyebrow="Quality Assurance"
+              title="A Fully Documented Quality System"
+              description="Quality is planned before every job and verified on site, with a complete inspection dossier handed over at completion."
+            />
+            <Stagger className="mt-10 grid gap-4 sm:grid-cols-2">
+              {about.qualitySystem.map((q, idx) => (
+                <StaggerItem key={q.title} className="rounded-3xl border border-slate-200 bg-petro-light-grey/50 p-6">
+                  <span className="font-heading text-xs font-bold tracking-widest text-petro-steel-blue">0{idx + 1}</span>
+                  <h3 className="mt-2 font-heading text-lg font-bold text-petro-navy">{q.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-petro-steel">{q.description}</p>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
+          <div className="relative min-h-[320px] overflow-hidden rounded-[2rem] lg:col-span-5">
+            <ParallaxImage src="/images/profile/mechanical-works.webp" alt="Pump room and chilled water piping installed by PETROCON" />
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { confirmedServices } from '@/config/services';
 import { confirmedIndustries } from '@/config/industries';
 import { confirmedManpowerCategories } from '@/config/manpower';
 import { faqData } from '@/config/faq';
+import { projects } from '@/config/projects';
 
 export const dynamic = 'force-static';
 
@@ -15,9 +16,16 @@ export function GET() {
     '',
     `> Abu Dhabi, UAE based oil & gas manpower supply and technical services company. Provides skilled engineers, technicians, welders, riggers, HSE officers and site crews for oil & gas, petrochemical, power and heavy industrial projects across the United Arab Emirates.`,
     '',
+    `Founded in ${c.about.foundedYear}. Certifications: ${c.certifications.map((x) => x.name).join(', ')}.`,
+    '',
+    `Vision: ${c.about.vision}`,
+    '',
+    `Mission: ${c.about.mission}`,
+    '',
     '## Contact',
     c.contact.address.verified ? `- Office: ${c.contact.address.fullText}` : '',
-    c.contact.whatsapp.verified ? `- Phone / WhatsApp: ${c.contact.whatsapp.display}` : '',
+    c.contact.telephone.verified ? `- Phone: ${c.contact.telephone.display}` : '',
+    c.contact.whatsapp.verified ? `- WhatsApp: ${c.contact.whatsapp.display}` : '',
     c.contact.email.verified ? `- Email: ${c.contact.email.general}` : '',
     `- Website: ${url}`,
     '',
@@ -30,7 +38,11 @@ export function GET() {
     '## Manpower categories',
     confirmedManpowerCategories.map((m) => m.title).join(', '),
     '',
+    '## Selected projects',
+    ...projects.map((p) => `- ${p.scope} | client: ${p.client}${p.mainClient ? ` (main client: ${p.mainClient})` : ''} | ${p.location}`),
+    '',
     '## Key pages',
+    `- [Projects](${url}/projects)`,
     `- [About](${url}/about)`,
     `- [Services](${url}/services)`,
     `- [Industries](${url}/industries)`,

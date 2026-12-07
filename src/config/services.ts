@@ -153,6 +153,8 @@ export const servicesData: ServiceItem[] = [
       'TIG, MIG, and Stick welding specialists',
       'Isometric drawing interpretation and precise fit-up',
       'Workshop and field piping modification support',
+      'Pipe spool installation, hydro testing and commissioning',
+      'Modification of structural and piping works',
     ],
     relatedIndustries: ['Oil & Gas', 'Industrial Construction', 'Offshore & Onshore Operations'],
     image: '/images/pipeline-welding.webp',
@@ -203,6 +205,29 @@ export const servicesData: ServiceItem[] = [
     mobileImage: '/images/mobile/fabrication-workshop-mobile.webp',
     imageAlt: 'Heavy industrial steel and pipe fabrication workshop with overhead cranes',
     iconName: 'Compass',
+    confirmed: true,
+  },
+  {
+    id: 'chilled-water-hvac',
+    slug: 'chilled-water-piping-and-ducting',
+    code: '09',
+    title: 'Chilled Water Piping & Ducting Works',
+    shortDescription:
+      'Chilled water piping, pump room and equipment installation, ducting and insulation for industrial and commercial facilities.',
+    fullDescription:
+      'PETROCON delivers complete electromechanical packages: chiller and pump room installation, chilled water and FCU piping, pipe fabrication, hydro testing and flushing, ducting and insulation, and buildings maintenance across the UAE.',
+    capabilities: [
+      'Chiller, pump room and ETS room installation',
+      'Chilled water and FCU piping with hydro testing & flushing',
+      'Ducting and insulation works',
+      'Overhead crane foundations, installation and commissioning',
+      'Buildings maintenance and electromechanical support',
+    ],
+    relatedIndustries: ['Industrial Construction', 'Manufacturing', 'Power & Energy'],
+    image: '/images/profile/mechanical-works.webp',
+    mobileImage: '/images/profile/mechanical-works-mobile.webp',
+    imageAlt: 'Pump room with chilled water piping, valves and pumps installed by PETROCON',
+    iconName: 'Settings',
     confirmed: true,
   },
 ];
