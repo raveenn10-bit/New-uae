@@ -25,7 +25,11 @@ export function getOrganizationJsonLd() {
   const c = companyConfig;
   const url = c.siteUrl;
   const sameAs = c.socialLinks.filter((s) => s.verified && s.url).map((s) => s.url);
-  const phone = c.contact.whatsapp.verified ? `+${c.contact.whatsapp.numberE164}` : undefined;
+  const phone = c.contact.telephone.verified
+    ? c.contact.telephone.href.replace('tel:', '')
+    : c.contact.whatsapp.verified
+      ? `+${c.contact.whatsapp.numberE164}`
+      : undefined;
   const email = c.contact.email.verified ? c.contact.email.general : undefined;
   const address = c.contact.address.verified
     ? {
@@ -42,7 +46,14 @@ export function getOrganizationJsonLd() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${url}/#organization`,
     name: c.legalName,
-    alternateName: ['PETROCON', 'Petrocon Technical Works', 'Petrocon UAE'],
+    alternateName: ['PETROCON', 'Petrocon Technical Works', 'Petrocon UAE', 'بتروكون للأعمال الفنية ذ.م.م'],
+    foundingDate: String(c.about.foundedYear),
+    slogan: 'Your Workforce. Your Projects. Our Commitment.',
+    hasCredential: c.certifications.map((cert) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: cert.name,
+      credentialCategory: cert.label,
+    })),
     url,
     logo: `${url}${c.brand.logoLightBg}`,
     image: `${url}${c.brand.ogImage}`,

@@ -74,6 +74,7 @@ export function Footer() {
                 { label: 'About Us', href: '/about' },
                 { label: 'Our Services', href: '/services' },
                 { label: 'Industries', href: '/industries' },
+                { label: 'Projects', href: '/projects' },
                 { label: 'Our Clients', href: '/clients' },
                 { label: 'Careers', href: '/careers' },
                 { label: 'Contact Us', href: '/contact' },

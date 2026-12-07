@@ -45,7 +45,7 @@ export function MobileNavigation({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[60] flex flex-col bg-petro-navy text-white lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-petro-navy text-white xl:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"

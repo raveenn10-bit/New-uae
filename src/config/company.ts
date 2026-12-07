@@ -48,9 +48,9 @@ export const companyConfig = {
         'Office No. 05, M-Floor, Building C-06, Shabiya-12, Mussafah Commercial, P.O. Box: 133046, Abu Dhabi, U.A.E',
     },
     telephone: {
-      verified: false,
-      display: '',
-      href: '',
+      verified: true,
+      display: '+971 2 679 2576',
+      href: 'tel:+97126792576',
     },
     whatsapp: {
       // Only activates Floating WhatsApp button and WhatsApp form dispatch when verified === true
@@ -79,12 +79,26 @@ export const companyConfig = {
   // Social Media Links (Only verified links are rendered)
   socialLinks: [] as SocialLink[],
 
+  // Certifications (from company profile)
+  certifications: [
+    { id: 'iso-9001', name: 'ISO 9001:2015', label: 'Quality Management' },
+    { id: 'iso-14001', name: 'ISO 14001:2015', label: 'Environmental Management' },
+    { id: 'iso-45001', name: 'ISO 45001:2015', label: 'Occupational Health & Safety' },
+    { id: 'adnoc-icv', name: 'ADNOC ICV', label: 'In-Country Value Certified' },
+  ],
+
   // Clients & Partners (client-approved list, Dec 2026)
   clientsSection: {
     enabled: true,
     title: 'Our Clients & Partners',
     subtitle: 'Trusted by industrial operators and engineering contractors.',
     clients: [
+      { id: 'mems', name: 'MEMS', sector: 'Engineering & Contracting', logoPath: '/images/clients/mems.webp', approved: true },
+      { id: 'platinum-steel', name: 'Platinum Steel Fabrication LLC', sector: 'Fabrication & Engineering', logoPath: '/images/clients/platinum-steel.webp', approved: true },
+      { id: 'al-wathba-insurance', name: 'Al Wathba National Insurance Co.', sector: 'Insurance', logoPath: '/images/clients/al-wathba-insurance.webp', approved: true },
+      { id: 'fanar-al-khaleej', name: 'Fanar Al Khaleej', sector: 'Contracting', logoPath: '/images/clients/fanar-al-khaleej.webp', approved: true },
+      { id: 'mab', name: 'MAB', sector: 'Contracting', logoPath: '/images/clients/mab.webp', approved: true },
+      { id: 'burj-al-qudrah', name: 'Burj Al Qudrah Technical Contracting', sector: 'Technical Contracting', logoPath: '/images/clients/burj-al-qudrah.webp', approved: true },
       { id: 'adnoc', name: 'ADNOC', sector: 'Oil & Gas', logoPath: '/images/clients/adnoc.webp', approved: true },
       { id: 'altrad', name: 'ALTRAD', sector: 'Industrial Services', logoPath: '/images/clients/altrad.webp', approved: true },
       { id: 'etisalat', name: 'Etisalat by e&', sector: 'Telecommunications', logoPath: '/images/clients/etisalat.webp', approved: true },
@@ -125,33 +139,71 @@ export const companyConfig = {
   about: {
     introHeadline: 'Technical Expertise. Industrial Strength.',
     introParagraphs: [
-      'PETROCON TECHNICAL WORKS LLC is an industrial technical works and workforce solutions provider dedicated to the Oil & Gas and energy sectors.',
-      'We focus on connecting complex industrial operations with disciplined technical personnel, structured mechanical and electrical execution, and safety-conscious site support tailored to each client’s project scope.',
+      'PETROCON TECHNICAL WORKS LLC was formed in 2020 in Abu Dhabi to provide Onshore and Offshore Oil & Gas Fields and Facilities Services, Electromechanical Equipment Installation and Maintenance, and Buildings Maintenance.',
+      'PETROCON has lived up to its promise and built an impressive record of successfully completed projects across Abu Dhabi, Dubai, Sharjah, Al Ain and Fujairah. The company is professionally managed with established management principles and policies that are continuously refined to meet market dynamics.',
+      'We execute mechanical construction projects from start to completion. Our project teams bring together project managers, supervisors, foremen, pipe fabricators, fitters, welders, riggers, millwrights, electricians, mechanics, insulators and painters, backed by a project support group for HR, planning, procurement and material handling.',
     ],
+    foundedYear: 2020,
     mission:
-      'To deliver reliable technical works and qualified industrial manpower solutions that support safe, efficient, and uninterrupted Oil & Gas and industrial operations.',
+      'To harness the synergy of the skills and expertise of our group companies in carrying out turnkey projects, and to achieve customer satisfaction by providing quality products and services in a cost-effective and environmentally friendly manner.',
     vision:
-      'To be recognized as a trusted technical partner in the energy and industrial sectors, defined by operational discipline, workforce competence, and a steadfast commitment to workplace safety.',
+      'To excel as one of the most reliable contracting companies, setting the benchmark for quality, safety and productivity.',
+    principles: [
+      'Act with honesty & integrity',
+      'Constantly focus on safety & quality',
+      'Provide professional and technical excellence',
+      'Promote a co-operative team environment',
+      'Respect for our employees, clients, partners, vendors & subcontractors',
+      'Cultivate long-term relationships with our clients',
+    ],
+    quote: 'Alone, we can do so little; together, we can do so much.',
+    qualitySystem: [
+      {
+        title: 'Quality Management System',
+        description:
+          'A fully documented Quality Management System commits us to delivering services to internationally accepted standards at every level of the company.',
+      },
+      {
+        title: 'Quality Manual',
+        description:
+          'Defines our quality policy, system procedures, organisation, the responsibility and authority of key personnel, and the communication channels with each client.',
+      },
+      {
+        title: 'Quality Assurance Procedures',
+        description:
+          'Documented procedures for every department: business development, proposals, planning, HR, procurement, stores, production, maintenance, sub-contracting and IT.',
+      },
+      {
+        title: 'Site Monitoring & Inspection',
+        description:
+          'Quality Inspection Plans are prepared before every job. Work is monitored by QA/QC against the plan, recorded on approved formats and handed over as a complete inspection dossier.',
+      },
+    ],
     coreValues: [
       {
-        title: 'Safety First',
+        title: 'Safety',
         description:
-          'Every task begins with hazard awareness, proper PPE compliance, and a commitment to protecting people and facilities.',
+          'Constant focus on safety and quality: every task begins with hazard awareness, PPE compliance and protecting people and facilities.',
       },
       {
-        title: 'Technical Integrity',
+        title: 'People',
         description:
-          'We deploy personnel matched to exact trade specifications and project standards without compromise.',
+          'Respect for our employees, clients, partners, vendors and subcontractors in a co-operative team environment.',
       },
       {
-        title: 'Operational Reliability',
+        title: 'Performance',
         description:
-          'Structured coordination and responsive mobilization designed to keep plant schedules on track.',
+          'Professional and technical excellence, with the right people matched to every scope and schedule.',
       },
       {
-        title: 'Client Partnership',
+        title: 'Integrity',
         description:
-          'Collaborative engagement with project managers, engineers, and site teams from scoping through execution.',
+          'We act with honesty and integrity and cultivate long-term relationships with our clients.',
+      },
+      {
+        title: 'Innovation',
+        description:
+          'Management principles and methods continuously refined to meet changing market and project demands.',
       },
     ],
     corporateApproach: [

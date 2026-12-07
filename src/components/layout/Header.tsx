@@ -22,6 +22,7 @@ export function Header() {
     { label: t.nav.about, href: '/about' },
     { label: t.nav.services, href: '/services' },
     { label: t.nav.industries, href: '/industries' },
+    { label: t.nav.projects, href: '/projects' },
     { label: t.nav.clients, href: '/clients' },
     { label: t.nav.careers, href: '/careers' },
     { label: t.nav.contact, href: '/contact' },
@@ -101,8 +102,8 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => {
+          <nav aria-label="Primary Navigation" className="hidden items-center gap-0.5 xl:flex">
+            {navLinks.filter((l) => l.href !== '/').map((link) => {
               const isActive =
                 link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
 
@@ -111,7 +112,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    'relative rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-200',
+                    'relative whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 2xl:px-4',
                     isTransparent
                       ? isActive
                         ? 'text-white'
@@ -138,7 +139,7 @@ export function Header() {
           </nav>
 
           {/* Desktop Actions: Language Switcher + Request Manpower CTA */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden items-center gap-2.5 xl:flex">
             <button
               type="button"
               onClick={toggleLocale}
@@ -157,7 +158,7 @@ export function Header() {
             <Link
               href="/contact"
               className={cn(
-                'group relative inline-flex items-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200',
+                'group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200',
                 isTransparent
                   ? 'bg-petro-blue text-white shadow-lg shadow-petro-navy/30 hover:bg-[#101820]'
                   : 'bg-petro-navy text-white hover:bg-petro-blue'
@@ -170,7 +171,7 @@ export function Header() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <button
               type="button"
               onClick={toggleLocale}
