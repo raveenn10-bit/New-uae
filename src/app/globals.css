@@ -3,21 +3,13 @@
 @tailwind utilities;
 
 @layer base {
-  @media (min-width: 1536px) {
-    html { font-size: 17px; }
-  }
-  @media (min-width: 1800px) {
-    html { font-size: 18px; }
-  }
-  @media (min-width: 2300px) {
-    html { font-size: 20px; }
-  }
 
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
-    /* Fluid root size: everything in rem (type, spacing, widths) scales up on large screens */
-    font-size: 16px;
+    /* Fluid root size: rem-based type, spacing and widths scale with the screen.
+       16px up to 1280px wide, ~18px at 1920px, ~21px at 2560px, capped at 24px (4K). */
+    font-size: clamp(16px, 0.390625vw + 11px, 24px);
     -webkit-tap-highlight-color: transparent;
   }
 

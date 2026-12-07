@@ -269,7 +269,7 @@ export function HeroSlider() {
         >
           {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
         </button>
-        <span className="ml-auto hidden font-heading text-sm font-semibold text-white/70 sm:block">
+        <span className="ml-auto hidden font-heading text-sm font-semibold text-white/70 sm:block lg:mr-16">
           <span className="text-white">0{index + 1}</span> / 0{slides.length}
         </span>
       </div>
