@@ -70,9 +70,10 @@ export const companyConfig = {
       schedule: '',
     },
     googleMaps: {
-      verified: false,
-      embedUrl: '',
-      directionsUrl: '',
+      // Same Abu Dhabi office pin as the Pak Arab Manpower Supply site
+      verified: true,
+      embedUrl: 'https://www.google.com/maps?q=%D8%A8%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%87%D9%8A%D9%85%D9%8A%20-%2055%20Ar%20Rasi%20St%20-%20Mohamed%20Bin%20Zayed%20City%20-%20ME12%20-%20Abu%20Dhabi&output=embed',
+      directionsUrl: 'https://maps.app.goo.gl/kf37HP9V3XnApEXy6',
     },
   },
 

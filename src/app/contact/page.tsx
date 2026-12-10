@@ -131,6 +131,17 @@ export default function ContactPage({
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
+                  {contact.googleMaps.directionsUrl && (
+                    <a
+                      href={contact.googleMaps.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 border-t border-slate-200 px-4 py-3 text-sm font-semibold text-petro-navy transition-colors hover:bg-petro-navy hover:text-white"
+                    >
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                      Get Directions on Google Maps
+                    </a>
+                  )}
                 </div>
               )}
             </div>
