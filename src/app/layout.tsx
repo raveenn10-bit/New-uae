@@ -124,6 +124,8 @@ export default function RootLayout({
             <CursorFollower />
           </SmoothScrollProvider>
         </LanguageProvider>
+        {/* New Year 2027 fireworks: 1 Jan 2027, 00:00 to 18:00 only. */}
+        <script async src="/newyear-2027.js" data-tz="+04:00" data-colors="#ffd166,#ff5d73,#ff9f45,#4cc9f0,#5ee6a8" />
       </body>
     </html>
   );
